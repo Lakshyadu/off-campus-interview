@@ -14,17 +14,24 @@ const FeedbackSchema = Yup.object().shape({
 
 const Feedback = () => {
 
-  const [currentUser, setCurrentUser] = useState(JSON.parse(sessionStorage.getItem('user')));
+  const [currentUser, setCurrentUser] = useState({ name: '', email: '' });
   const [rating, setRating] = useState(4)
 
+  React.useEffect(() => {
+    const storedUser = sessionStorage.getItem('user');
+    if (storedUser) {
+      setCurrentUser(JSON.parse(storedUser));
+    }
+  }, []);
 
   const feedback = useFormik({
     initialValues: {
-      name: currentUser.name,
-      email: currentUser.email,
+      name: currentUser.name || '',
+      email: currentUser.email || '',
       comment: "",
       rating: 4,
     },
+    enableReinitialize: true,
     onSubmit: (values, { resetForm }) => {
       console.log(values);
       values.rating = rating;
@@ -65,7 +72,7 @@ const Feedback = () => {
             
            
             {/* Card */}
-            <div className="mt-5 p-4 relative z-10 bg-white border rounded-xl sm:mt-10 md:p-10 dark:bg-neutral-900 dark:border-neutral-700">
+            <div className="animated-card mt-5 p-4 relative z-10 bg-white border rounded-xl sm:mt-10 md:p-10 dark:bg-neutral-900 dark:border-neutral-700">
               <form onSubmit={feedback.handleSubmit}>
                 <div className="mb-4 sm:mb-8">
                   <label

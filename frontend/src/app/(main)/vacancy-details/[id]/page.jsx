@@ -6,9 +6,9 @@ import toast from 'react-hot-toast';
 const VacancyDetails = () => {
 
   const { id } = useParams();
-  const [Data, setData] = useState([])
+  const [Data, setData] = useState(null)
 
-  const [currentUser, setCurrentUser] = useState(JSON.parse(sessionStorage.getItem('user')));
+  const [currentUser, setCurrentUser] = useState(null);
 
   const fetchJobs = async () => {
     const res = await fetch("http://localhost:5000/jobpost/getbyid/" + id);
@@ -22,6 +22,12 @@ const VacancyDetails = () => {
     fetchJobs()
   }, [])
 
+  useEffect(() => {
+    const storedUser = sessionStorage.getItem('user');
+    if (storedUser) {
+      setCurrentUser(JSON.parse(storedUser));
+    }
+  }, []);
 
   const applyInterview = () => {
     if (currentUser === null) {
@@ -64,14 +70,14 @@ const VacancyDetails = () => {
   }
 
   const displayJobs = () => {
-    if (Data !== null) {
+    if (Data) {
       return <div><section className="bg-white dark:bg-gray-900">
         <div className="container px-6 py-12 mx-auto">
           <h1 className="text-2xl font-semibold text-center text-gray-800 lg:text-3xl dark:text-white">
             More About Job Details
           </h1>
           <div className="mt-8 xl:mt-16 lg:flex lg:-mx-12">
-            <div className="lg:mx-12 rounded-lg  ">
+            <div className="animated-card rounded-lg border border-gray-200 bg-gray-50 p-5 dark:border-gray-700 dark:bg-gray-800 lg:mx-12">
               <h1 className="text-xl font-bold text-black dark:text-white">
                 Job Information
 
@@ -120,7 +126,7 @@ const VacancyDetails = () => {
               </div>
             </div>
             <div className="flex-1 mt-8 lg:mx-12 lg:mt-0">
-              <div className='w-1/2 ml-24'>
+              <div className='animated-card w-full rounded-xl border border-gray-200 bg-gray-50 p-5 dark:border-gray-700 dark:bg-gray-800 lg:ml-24 lg:w-1/2'>
                 <h1 className="mx-4 text-xl font-semibold  text-black dark:text-white">
                   Job Description
                 </h1>
@@ -130,7 +136,7 @@ const VacancyDetails = () => {
                 </label>
               </div>
               <hr className="my-8 border-gray-200 dark:border-gray-700" />
-              <div className='w-1/2 ml-24'>
+              <div className='w-full px-4 lg:ml-24 lg:w-1/2'>
                 <h1 className="mx-4 text-xl font-semibold text-gray-700 dark:text-white">
                 </h1>
                 <button className='bg-blue-500 py-3 px-4 rounded-md text-white' onClick={applyInterview}>Apply</button>
@@ -143,7 +149,7 @@ const VacancyDetails = () => {
       </div>
     }
     else {
-      <p>Loading...</p>
+      return <p className="px-6 py-12 text-center text-gray-600">Loading job details...</p>
     }
   }
   return (

@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation';
 import useCompanyContext from "@/app/Context/CompanyContext";
 
 
-const compLogin = () => {
+const CompLogin = () => {
 
 
   const router = useRouter();
@@ -64,7 +64,7 @@ const compLogin = () => {
             <div className="relative sm:max-w-sm w-full">
               <div className="card bg-blue-400 shadow-lg  w-full h-full rounded-3xl absolute  transform -rotate-6" />
               <div className="card bg-red-400 shadow-lg  w-full h-full rounded-3xl absolute  transform rotate-6" />
-              <div className="relative w-full rounded-3xl  px-6 py-4 bg-gray-100 shadow-md">
+              <div               className="animated-card relative w-full rounded-3xl  px-6 py-4 bg-gray-100 shadow-md">
                 <label
                   htmlFor=""
                   className="block mt-3 text-sm text-gray-700 text-center font-semibold"
@@ -133,7 +133,7 @@ const compLogin = () => {
                   </div>
                   <div className="mt-7">
                     <div className="flex justify-center items-center">
-                      <label className="mr-2">Don't have an account?</label>
+                      <label className="mr-2">Don&apos;t have an account?</label>
                       <a
                         href="#"
                         className=" text-blue-500 transition duration-500 ease-in-out  transform hover:-translate-x hover:scale-105"
@@ -152,4 +152,4 @@ const compLogin = () => {
     </>
   )
 }
-export default compLogin;
+export default CompLogin;

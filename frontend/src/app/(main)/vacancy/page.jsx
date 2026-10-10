@@ -114,8 +114,8 @@ const Vacancy = () => {
 
   const displayJobs = () => {
     return jobList.map(job => {
-      return <div className='flex flex-wrap '>
-        <div className="w-full max-w-md px-8 py-4 mt-16 ml-10  bg-gray-100 rounded-lg shadow-lg dark:bg-gray-800">
+      return <div key={job._id} className='flex min-w-0 flex-wrap'>
+        <div className="animated-card mt-8 w-full max-w-md rounded-lg bg-gray-100 px-6 py-5 shadow-lg dark:bg-gray-800 sm:px-8">
           <div className="flex justify-center -mt-16 md:justify-end">
             <Link href={'/company-profile/' + job.company._id}>
               <img
@@ -157,9 +157,9 @@ const Vacancy = () => {
   }
 
   return (
-    <div className='flex'>
-      <div className=''>
-        <aside className="flex flex-col w-64 h-screen px-4 py-8 overflow-y-auto bg-white border-r rtl:border-r-0 rtl:border-l dark:bg-gray-900 dark:border-gray-700">
+    <div className='flex flex-col md:flex-row'>
+      <div className='w-full shrink-0 md:w-64'>
+        <aside className="flex flex-col w-full px-4 py-6 overflow-y-auto bg-white border-b md:h-screen md:border-b-0 md:border-r md:py-8 rtl:border-r-0 rtl:border-l dark:bg-gray-900 dark:border-gray-700">
           <span className='text-black font-semibold text-lg '>Filters</span>
           <div className="relative mt-6">
             <span className="absolute inset-y-0 left-0 flex items-center pl-3">
@@ -188,6 +188,7 @@ const Vacancy = () => {
                 {
                   qualifications.map(qualification => (
                     <a
+                      key={qualification}
                       className="flex items-center px-4 py-2 text-gray-600 transition-colors duration-300 transform rounded-md dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700"
                       href="#"
                     >
@@ -214,6 +215,7 @@ const Vacancy = () => {
                 {
                   salaryRanges.map(salaryRange => (
                     <a
+                      key={salaryRange}
                       className="flex items-center px-4 py-2 text-gray-600 transition-colors duration-300 transform rounded-md dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700"
                       href="#"
                     >
@@ -241,6 +243,7 @@ const Vacancy = () => {
                   jobTypes.map(jobType => (
 
                     <a
+                      key={jobType}
                       className="flex items-center px-4 py-2 text-gray-600 transition-colors duration-300 transform rounded-md dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 dark:hover:text-gray-200 hover:text-gray-700"
                       href="#"
                     >
@@ -265,8 +268,8 @@ const Vacancy = () => {
         </aside>
       </div>
 
-      <div className="col-span-10">
-        <div className='grid grid-cols-3 md:grid-cols-3 sm:grid-cols-2'>
+      <div className="min-w-0 flex-1 px-4 pb-10 sm:px-6">
+        <div className='grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3'>
           {displayJobs()}
         </div>
       </div>

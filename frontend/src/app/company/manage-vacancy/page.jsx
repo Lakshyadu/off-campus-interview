@@ -4,14 +4,14 @@ import { Description, Dialog, DialogPanel, DialogTitle, Transition } from '@head
 
 const ManageVacancy = () => {
 
-    const [currentCompany, setCurrentCompany] = useState(JSON.parse(sessionStorage.getItem('company')));
+    const [currentCompany, setCurrentCompany] = useState(null);
     const [interviewList, setInterviewList] = useState([]);
 
     let [isOpen, setIsOpen] = useState(false);
     const [applicationList, setApplicationList] = useState([]);
 
-    const fetchVacancies = () => {
-        fetch('http://localhost:5000/jobpost/getbycompany/' + currentCompany._id)
+    const fetchVacancies = (companyId) => {
+        fetch('http://localhost:5000/jobpost/getbycompany/' + companyId)
             .then((response) => {
                 return response.json()
             })
@@ -39,7 +39,12 @@ const ManageVacancy = () => {
     }
 
     useEffect(() => {
-        fetchVacancies();
+        const storedCompany = sessionStorage.getItem('company');
+        if (storedCompany) {
+            const company = JSON.parse(storedCompany);
+            setCurrentCompany(company);
+            fetchVacancies(company._id);
+        }
     }, [])
 
 
@@ -52,7 +57,7 @@ const ManageVacancy = () => {
                 <div className="flex flex-col">
                     <div className="-m-1.5 overflow-x-auto">
                         <div className="p-1.5 min-w-full inline-block align-middle">
-                            <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden dark:bg-neutral-800 dark:border-neutral-700">
+                            <div className="animated-card bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden dark:bg-neutral-800 dark:border-neutral-700">
                                 {/* Header */}
                                 <div className="px-6 py-4 grid gap-3 md:flex md:justify-between md:items-center border-b border-gray-200 dark:border-neutral-700">
                                     <div>
@@ -99,7 +104,7 @@ const ManageVacancy = () => {
                                 {/* Table */}
                                 <table className="min-w-full divide-y divide-gray-200 dark:divide-neutral-700">
                                     <thead className="bg-gray-50 dark:bg-neutral-800">
-                                        <tr>
+                                        <tr key={interview._id}>
                                             <th
                                                 scope="col"
                                                 className="ps-6 lg:ps-3 xl:ps-0 pe-6 py-3 text-start"
@@ -144,7 +149,7 @@ const ManageVacancy = () => {
                                     <tbody className="divide-y divide-gray-200 dark:divide-neutral-700">
                                         {
                                             interviewList.map(interview => (
-                                                <tr>
+                                                <tr key={interview._id}>
                                                     <td className="size-px whitespace-nowrap">
                                                         <div className="ps-6 lg:ps-3 xl:ps-0 pe-6 py-3">
                                                             <div className="flex items-center gap-x-3">
@@ -266,7 +271,7 @@ const ManageVacancy = () => {
                                 <tbody className="divide-y divide-gray-200 dark:divide-neutral-700">
                                     {
                                         applicationList.map(application => (
-                                            <tr>
+                                            <tr key={application._id}>
                                                 <td className="size-px whitespace-nowrap">
                                                     <div className="ps-6 lg:ps-3 xl:ps-0 pe-6 py-3">
                                                         <div className="flex items-center gap-x-3">

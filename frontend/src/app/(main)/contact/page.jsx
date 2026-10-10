@@ -61,7 +61,7 @@ const Contact = () => {
             alt=""
           />
           <div className="grid grid-cols-1 gap-12 mt-10 lg:grid-cols-3 sm:grid-cols-2 ">
-            <div className="p-4 rounded-lg bg-blue-50 md:p-6 dark:bg-gray-800">
+            <div className="animated-card p-4 rounded-lg bg-blue-50 md:p-6 dark:bg-gray-800">
               <span className="inline-block p-3 text-blue-500 rounded-lg bg-blue-100/80 dark:bg-gray-700">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -88,7 +88,7 @@ const Contact = () => {
                 hello@merakiui.com
               </p>
             </div>
-            <div className="p-4 rounded-lg bg-blue-50 md:p-6 dark:bg-gray-800">
+            <div className="animated-card p-4 rounded-lg bg-blue-50 md:p-6 dark:bg-gray-800">
               <span className="inline-block p-3 text-blue-500 rounded-lg bg-blue-100/80 dark:bg-gray-700">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -120,7 +120,7 @@ const Contact = () => {
                 100 Smith Street Collingwood VIC 3066 AU
               </p>
             </div>
-            <div className="p-4 rounded-lg bg-blue-50 md:p-6 dark:bg-gray-800">
+            <div className="animated-card p-4 rounded-lg bg-blue-50 md:p-6 dark:bg-gray-800">
               <span className="inline-block p-3 text-blue-500 rounded-lg bg-blue-100/80 dark:bg-gray-700">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

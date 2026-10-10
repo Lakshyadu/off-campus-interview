@@ -1,6 +1,6 @@
 'use client'
 import { useFormik } from 'formik'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import * as Yup from 'yup';
 import toast from 'react-hot-toast';
 
@@ -43,14 +43,11 @@ const jobPostSchema = Yup.object().shape({
 
 const Jobpost = () => {
 
-  const [currentCompany, setCurrentCompany] = useState(
-    JSON.parse(sessionStorage.getItem('company'))
-  );
-  console.log(currentCompany);
+  const [currentCompany, setCurrentCompany] = useState(null);
 
   const jobPostForm = useFormik({
     initialValues: {
-      company: currentCompany._id,
+      company: currentCompany?._id || '',
       jobDescription: '',
       designation: '',
       numberOfEntries: '',
@@ -88,6 +85,15 @@ const Jobpost = () => {
     validationSchema: jobPostSchema
   })
 
+  useEffect(() => {
+    const storedCompany = sessionStorage.getItem('company');
+    if (storedCompany) {
+      const company = JSON.parse(storedCompany);
+      setCurrentCompany(company);
+      jobPostForm.setFieldValue('company', company._id);
+    }
+  }, []);
+
   return (
     <div>
       <div>
@@ -101,7 +107,7 @@ const Jobpost = () => {
           />
           <div className="min-w-screen min-h-screen bg-white dark:bg-gray-900 flex items-center justify-center px-5 py-5">
             <div
-              className="bg-gray-100 text-gray-500 rounded-3xl shadow-xl w-full overflow-hidden"
+              className="animated-card bg-gray-100 text-gray-500 rounded-3xl shadow-xl w-full overflow-hidden"
               style={{ maxWidth: 1000 }}
             >
               <div className="md:flex w-full">
@@ -232,7 +238,7 @@ const Jobpost = () => {
                                   <option value="">Select Job Type</option>
                                   {
                                     jobType.map(jobType => (
-                                      <option value={jobType}>{jobType}</option>
+                                      <option key={jobType} value={jobType}>{jobType}</option>
                                     ))
                                   }
                                 </select>
@@ -266,7 +272,7 @@ const Jobpost = () => {
                                   <option value="">Select Salary</option>
                                   {
                                     salary.map(salary => (
-                                      <option value={salary}>{salary}</option>
+                                      <option key={salary} value={salary}>{salary}</option>
                                     ))
                                   }
                                 </select>
@@ -299,7 +305,7 @@ const Jobpost = () => {
                                   <option value="">Select Qualification</option>
                                   {
                                     qualifications.map(qualification => (
-                                      <option value={qualification}>{qualification}</option>
+                                      <option key={qualification} value={qualification}>{qualification}</option>
                                     ))
                                   }
                                 </select>

@@ -11,8 +11,7 @@ const UserProfile = () => {
     <header className="bg-gray-800">
       
       <section
-        className="flex items-center justify-center"
-        style={{ height: 500 }}
+        className="flex min-h-[22rem] items-center justify-center px-4 py-16 sm:min-h-[30rem]"
       >
         <div className="text-center">
           <p className="text-xl font-medium tracking-wider text-gray-300">
@@ -53,8 +52,7 @@ const UserProfile = () => {
             <div className="flex items-center justify-center">
               <div className="max-w-md">
                 <img
-                  className="object-cover object-center w-full rounded-md shadow"
-                  style={{ height: 500 }}
+                  className="animated-card object-cover object-center w-full rounded-md shadow h-64 sm:h-96"
                   src="https://images.unsplash.com/photo-1618346136472-090de27fe8b4?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=673&q=80"
                 />
               </div>
@@ -70,8 +68,7 @@ const UserProfile = () => {
             <div className="flex items-center justify-center">
               <div className="max-w-md">
                 <img
-                  className="object-cover object-center w-full rounded-md shadow"
-                  style={{ height: 500 }}
+                  className="animated-card object-cover object-center w-full rounded-md shadow h-64 sm:h-96"
                   src="https://images.unsplash.com/photo-1616874535244-73aea5daadb9?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
                 />
               </div>
@@ -190,21 +187,21 @@ const UserProfile = () => {
           </a>
         </div>
         <div className="grid gap-8 mt-10 md:grid-cols-2 lg:grid-cols-3">
-          <div className="px-6 py-8 overflow-hidden bg-white rounded-md shadow-md">
+          <div className="animated-card px-6 py-8 overflow-hidden bg-white rounded-md shadow-md">
             <h2 className="text-xl font-medium text-gray-800">Audio</h2>
             <p className="max-w-md mt-4 text-gray-400">
               Lorem ipsum dolor sit amet, consectetur adipiscing Ac aliquam ac
               volutpat, viverra magna risus aliquam massa.
             </p>
           </div>
-          <div className="px-6 py-8 overflow-hidden bg-white rounded-md shadow-md">
+          <div className="animated-card px-6 py-8 overflow-hidden bg-white rounded-md shadow-md">
             <h2 className="text-xl font-medium text-gray-800">Audio</h2>
             <p className="max-w-md mt-4 text-gray-400">
               Lorem ipsum dolor sit amet, consectetur adipiscing Ac aliquam ac
               volutpat, viverra magna risus aliquam massa.
             </p>
           </div>
-          <div className="px-6 py-8 overflow-hidden bg-white rounded-md shadow-md">
+          <div className="animated-card px-6 py-8 overflow-hidden bg-white rounded-md shadow-md">
             <h2 className="text-xl font-medium text-gray-800">Audio</h2>
             <p className="max-w-md mt-4 text-gray-400">
               Lorem ipsum dolor sit amet, consectetur adipiscing Ac aliquam ac
@@ -226,7 +223,7 @@ const UserProfile = () => {
           laborum.
         </p>
         <img
-          className="object-cover object-center w-full mt-16 rounded-md shadow h-80"
+          className="animated-card object-cover object-center w-full mt-8 sm:mt-16 rounded-md shadow h-56 sm:h-80"
           src="https://images.unsplash.com/photo-1600069226367-412873fb0637?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
         />
       </div>
@@ -236,11 +233,11 @@ const UserProfile = () => {
         <div className="md:w-2/3">
           <div className="hidden md:flex md:items-center md:space-x-10">
             <img
-              className="object-cover object-center rounded-md shadow w-72 h-72"
+              className="animated-card object-cover object-center rounded-md shadow w-72 h-72"
               src="https://images.unsplash.com/photo-1614030126544-b79b92e29e98?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
             />
             <img
-              className="object-cover object-center w-64 rounded-md shadow h-96"
+              className="animated-card object-cover object-center w-64 rounded-md shadow h-96"
               src="https://images.unsplash.com/photo-1618506469810-282bef2b30b3?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
             />
           </div>
@@ -258,8 +255,7 @@ const UserProfile = () => {
         </div>
         <div className="md:w-1/3">
           <img
-            className="object-cover object-center w-full rounded-md shadow"
-            style={{ height: 700 }}
+            className="animated-card object-cover object-center w-full rounded-md shadow h-80 lg:h-[40rem]"
             src="https://images.unsplash.com/photo-1593352216840-1aee13f45818?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
           />
         </div>
@@ -275,7 +271,7 @@ const UserProfile = () => {
           laborum.
         </p>
         <div className="grid gap-8 mt-6 md:grid-cols-2 lg:grid-cols-4">
-          <div>
+          <div className="animated-card rounded-lg p-2">
             <img
               className="object-cover object-center w-full h-64 rounded-md shadow"
               src="https://images.unsplash.com/photo-1614030126544-b79b92e29e98?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
@@ -283,7 +279,7 @@ const UserProfile = () => {
             <h3 className="mt-2 font-medium text-gray-700">John Doe</h3>
             <p className="text-sm text-gray-600">CEO</p>
           </div>
-          <div>
+          <div className="animated-card rounded-lg p-2">
             <img
               className="object-cover object-center w-full h-64 rounded-md shadow"
               src="https://images.unsplash.com/photo-1614030126544-b79b92e29e98?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
@@ -291,7 +287,7 @@ const UserProfile = () => {
             <h3 className="mt-2 font-medium text-gray-700">John Doe</h3>
             <p className="text-sm text-gray-600">CEO</p>
           </div>
-          <div>
+          <div className="animated-card rounded-lg p-2">
             <img
               className="object-cover object-center w-full h-64 rounded-md shadow"
               src="https://images.unsplash.com/photo-1614030126544-b79b92e29e98?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
@@ -299,7 +295,7 @@ const UserProfile = () => {
             <h3 className="mt-2 font-medium text-gray-700">John Doe</h3>
             <p className="text-sm text-gray-600">CEO</p>
           </div>
-          <div>
+          <div className="animated-card rounded-lg p-2">
             <img
               className="object-cover object-center w-full h-64 rounded-md shadow"
               src="https://images.unsplash.com/photo-1614030126544-b79b92e29e98?ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"

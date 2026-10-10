@@ -1,14 +1,25 @@
 'use client'
 import { useFormik } from 'formik';
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import toast from 'react-hot-toast';
 
-const companyInfo = () => {
+const CompanyInfo = () => {
 
-  const [currentCompany, setCurrentCompany] = useState(JSON.parse(sessionStorage.getItem('company')));
+  const [currentCompany, setCurrentCompany] = useState(null);
+
+  useEffect(() => {
+    const storedCompany = sessionStorage.getItem('company');
+    if (storedCompany) {
+      setCurrentCompany(JSON.parse(storedCompany));
+    }
+  }, []);
 
 
   const updateProfile = (data) => {
+    if (!currentCompany) {
+      toast.error('Log in to update your company profile');
+      return;
+    }
     fetch('http://localhost:5000/company/update/' + currentCompany._id, {
       method: 'PUT',
       body: JSON.stringify(data),
@@ -33,9 +44,14 @@ const companyInfo = () => {
   }
 
   const profileForm = useFormik({
-    initialValues: currentCompany,
+    initialValues: currentCompany || {},
+    enableReinitialize: true,
     onSubmit: (values) => {
 
+      if (!currentCompany) {
+        toast.error('Log in to update your company profile');
+        return;
+      }
       fetch('http://localhost:5000/company/update/' + currentCompany._id, {
         method: 'PUT',
         body: JSON.stringify(values),
@@ -77,8 +93,8 @@ const companyInfo = () => {
   };
 
   return (
-    <div className='ml-96 mr-96 mt-12 '>
-      <form onSubmit={profileForm.handleSubmit}>
+    <div className='mx-auto mt-8 w-full max-w-5xl px-4 py-8 sm:px-6 lg:px-8'>
+      <form className="animated-card rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8" onSubmit={profileForm.handleSubmit}>
         <div className="space-y-12">
           <div className="border-b border-gray-900/10 pb-12">
             <h2 className="text-base font-semibold leading-7 text-gray-900">
@@ -351,4 +367,4 @@ const companyInfo = () => {
   )
 }
 
-export default companyInfo
+export default CompanyInfo

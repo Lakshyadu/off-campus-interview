@@ -16,7 +16,7 @@ const compSignupSchema = Yup.object().shape({
     .required('Password is Required')
 });
 
-const compSignup = () => {
+const CompSignup = () => {
 
   const compSignupForm = useFormik({
     initialValues: {
@@ -63,7 +63,7 @@ const compSignup = () => {
             <div className="relative sm:max-w-sm w-full">
               <div className="card bg-indigo-500 shadow-lg  w-full h-full rounded-3xl absolute  transform -rotate-6" />
               <div className="card bg-red-400 shadow-xl  w-full h-full rounded-3xl absolute  transform rotate-6" />
-              <div className="relative w-full rounded-3xl  px-6 py-4 bg-gray-100 shadow-md">
+              <div className="animated-card relative w-full rounded-3xl px-6 py-4 bg-gray-100 shadow-md">
                 <label
                   htmlFor=""
                   className="block mt-3 text-lg text-gray-700 text-center font-bold"
@@ -165,5 +165,4 @@ const compSignup = () => {
     </>
   )
 }
-export default compSignup;
-
+export default CompSignup;

@@ -33,14 +33,11 @@ const Home = () => {
       <Navbar />
       <>
         {/* hero - start */}
-        <div className="bg-white pb-6 sm:pb-8 lg:pb-12">
-          <header className="mb-8 border-b">
-
-          </header>
-          <section className="mx-auto max-w-screen-2xl px-4 md:px-8">
+        <div className="page-hero pb-6 sm:pb-8 lg:pb-12">
+          <section className="mx-auto max-w-screen-2xl px-4 py-8 md:px-8 md:py-12 lg:py-16">
             <div className="mb-8 flex flex-wrap justify-between md:mb-16">
-              <div className="mb-6 flex w-full flex-col justify-center sm:mb-12 lg:mb-0 lg:w-1/3 lg:pb-24 lg:pt-48">
-                <h1 className="mb-4 text-4xl font-bold text-black sm:text-5xl md:mb-8 md:text-6xl">
+              <div className="mb-6 flex w-full flex-col justify-center sm:mb-12 lg:mb-0 lg:w-5/12 lg:py-16">
+                <h1 className="mb-4 text-4xl font-extrabold leading-tight tracking-tight text-black sm:text-5xl md:mb-6 md:text-6xl">
                   Find your dream
                   <br />
                   job online
@@ -50,9 +47,15 @@ const Home = () => {
                   Easily and effectively... <br />
                   <span className='font-semibold text-black textlg'> Keep Growing with TALENTO..</span>
                 </p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a href="/vacancy" className="site-cta">Explore jobs</a>
+                  <a href="/about" className="inline-flex min-h-11 items-center rounded-xl border border-gray-200 bg-white/70 px-5 font-semibold text-gray-700 transition hover:border-indigo-300 hover:text-indigo-700">
+                    Learn about Talento
+                  </a>
+                </div>
               </div>
-              <div className="mb-12 flex w-full md:mb-16 lg:w-2/3">
-                <div className="relative left-12 top-12 z-10 -ml-12 overflow-hidden rounded-lg bg-gray-100 shadow-lg md:left-16 md:top-16 lg:ml-0">
+              <div className="mb-12 flex w-full items-center md:mb-16 lg:w-7/12">
+                <div className="animated-card relative z-10 -ml-3 mt-8 h-56 min-w-0 flex-1 overflow-hidden rounded-lg bg-gray-100 shadow-lg sm:-ml-5 sm:mt-12 sm:h-80 lg:-ml-8 lg:mt-16 lg:h-[28rem]">
                   <img
                     src="/p3.jpeg"
                     loading="lazy"
@@ -60,7 +63,7 @@ const Home = () => {
                     className="h-full w-full object-cover object-center"
                   />
                 </div>
-                <div className="overflow-hidden rounded-lg bg-gray-100 shadow-lg">
+                <div className="animated-card h-56 min-w-0 flex-1 overflow-hidden rounded-lg bg-gray-100 shadow-lg sm:h-80 lg:h-[28rem]">
                   <img
                     src="/p2.jpeg"
                     loading="lazy"
@@ -70,8 +73,8 @@ const Home = () => {
                 </div>
               </div>
             </div>
-            <div className="flex flex-col items-center text-black text-lg font-semibold justify-between gap-8 md:flex-row">
-              "Land the job you've been dreaming of."
+            <div className="flex flex-col items-center text-black text-lg font-semibold justify-between gap-8 border-t border-gray-200 pt-6 md:flex-row">
+              &quot;Land the job you&apos;ve been dreaming of.&quot;
               {/* social - start */}
               <div className="flex items-center justify-center gap-4 lg:justify-start">
                 <span className="text-sm font-semibold uppercase tracking-widest text-gray-400 sm:text-base">
@@ -134,8 +137,8 @@ const Home = () => {
           </section>
         </div>
         {/* hero - end */}
-        <div className="ml-48 w-full flex md:mb-16 lg:w-2/3">
-          <div className="w-1/2 h-1/2 overflow-hidden rounded-lg bg-gray-100 shadow-lg md:left-16 md:top-16 lg:ml-0">
+        <div className="mx-auto grid w-full max-w-screen-2xl gap-8 px-4 py-10 md:grid-cols-2 md:items-center md:px-8 lg:py-16">
+          <div className="animated-card h-64 min-w-0 overflow-hidden rounded-lg bg-gray-100 shadow-lg sm:h-80">
             <img
               src="/p4.jpeg"
               loading="lazy"
@@ -144,12 +147,12 @@ const Home = () => {
             />
           </div>
 
-          <div className='ml-64 px-18 text-black'>
+          <div className='px-2 text-black dark:text-white sm:px-6'>
             <h1 className='font-bold text-3xl'>Post Jobs Here...</h1><br />
             Attract top talent and build your dream team
             <br />
             <br />
-            <div className='text-lg bg-gray-300 rounded-lg'>
+            <div className='animated-card text-lg bg-gray-300 rounded-lg p-2'>
               <p className='text-md flex mr-1'><svg className="h-6 m-1 w-6 " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                 {/*!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.*/}
                 <path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM337 209L209 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L303 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z" />
@@ -158,7 +161,7 @@ const Home = () => {
             </div>
             <br />
 
-            <div className='text-lg bg-gray-300 rounded-lg'>
+            <div className='animated-card text-lg bg-gray-300 rounded-lg p-2'>
               <p className='text-md flex'><svg className="h-6 m-1 w-6 " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                 {/*!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.*/}
                 <path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM337 209L209 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L303 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z" />
@@ -167,7 +170,7 @@ const Home = () => {
             </div>
             <br />
 
-            <div className='text-lg bg-gray-300 rounded-lg'>
+            <div className='animated-card text-lg bg-gray-300 rounded-lg p-2'>
               <p className='text-md flex'><svg className="h-6 m-1 w-6 " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                 {/*!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.*/}
                 <path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM337 209L209 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L303 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z" />
@@ -177,13 +180,13 @@ const Home = () => {
           </div>
         </div>
 
-        <div className="ml-48 mt-44 w-full justify-item-end flex md:mb-16 lg:w-2/3">
-          <div className='mr-64  text-black'>
+        <div className="mx-auto grid w-full max-w-screen-2xl gap-8 px-4 py-10 md:grid-cols-2 md:items-center md:px-8 lg:py-16">
+          <div className='text-black dark:text-white md:order-1'>
             <h1 className='font-bold text-3xl'>Find Jobs Here...</h1><br />
             Unlock your potential and discover your next career
             <br />
             <br />
-            <div className='text-lg bg-gray-300 rounded-lg'>
+            <div className='animated-card text-lg bg-gray-300 rounded-lg p-2'>
               <p className='text-md flex mr-1'><svg className="h-6 m-1 w-6 " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                 {/*!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.*/}
                 <path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM337 209L209 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L303 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z" />
@@ -192,7 +195,7 @@ const Home = () => {
             </div>
             <br />
 
-            <div className='text-lg bg-gray-300 rounded-lg'>
+            <div className='animated-card text-lg bg-gray-300 rounded-lg p-2'>
               <p className='text-md flex'><svg className="h-6 m-1 w-6 " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                 {/*!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.*/}
                 <path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM337 209L209 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L303 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z" />
@@ -201,7 +204,7 @@ const Home = () => {
             </div>
             <br />
 
-            <div className='text-lg bg-gray-300 rounded-lg'>
+            <div className='animated-card text-lg bg-gray-300 rounded-lg p-2'>
               <p className='text-md flex'><svg className="h-6 m-1 w-6 " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
                 {/*!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.*/}
                 <path d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM337 209L209 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L303 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z" />
@@ -210,7 +213,7 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="w-1/2 h-1/2 overflow-hidden rounded-lg bg-gray-100 shadow-lg md:left-16 md:top-16 lg:ml-0">
+          <div className="animated-card h-64 min-w-0 overflow-hidden rounded-lg bg-gray-100 shadow-lg sm:h-80 md:order-2">
             <img
               src="/p5.jpeg"
               loading="lazy"
@@ -239,10 +242,10 @@ const Home = () => {
               {
                 jobList.slice(0, 4).map(job => (
 
-              <div>
+              <div key={job._id}>
                 <a
                   href="#"
-                  className="group relative mb-2 block h-96 overflow-hidden rounded-lg bg-gray-100 shadow-lg lg:mb-3"
+                  className="animated-card group relative mb-2 block h-96 overflow-hidden rounded-lg bg-gray-100 shadow-lg lg:mb-3"
                 >
                   <img
                     src={"http://localhost:5000/" + job.company.logo}
@@ -279,7 +282,7 @@ const Home = () => {
         {/* call to action - start */}
         <div className="bg-white py-6 sm:py-8 lg:py-12">
           <div className="mx-auto max-w-screen-2xl px-4 md:px-8">
-            <div className="flex flex-col overflow-hidden rounded-lg bg-gray-900 sm:flex-row md:h-80">
+            <div className="animated-card flex flex-col overflow-hidden rounded-lg bg-gray-900 sm:flex-row md:h-80">
               {/* content - start */}
               <div className="flex w-full bg-indigo-500 flex-col p-4 sm:w-1/2 sm:p-8 lg:w-2/5">
                 <h2 className="mb-4 text-xl font-bold text-black md:text-2xl lg:text-4xl">
@@ -324,7 +327,7 @@ const Home = () => {
             </h2>
             <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
               {/* review - start */}
-              <div className="flex flex-col gap-3 rounded-lg border p-4 md:p-6">
+              <div className="animated-card flex flex-col gap-3 rounded-lg border p-4 md:p-6">
                 <div>
                   <span className="block text-sm font-bold md:text-base">
                     John McCulling
@@ -376,15 +379,15 @@ const Home = () => {
                 </div>
                 {/* stars - end */}
                 <p className="text-gray-600">
-                  "Thanks talento for helping me find a job without much hassle.
+                  &quot;Thanks talento for helping me find a job without much hassle.
                   If you are a fresher or a skilled person with expert
                   knowledge in a specific field, you can easily find
-                  a job through the Talento."
+                  a job through the Talento.&quot;
                 </p>
               </div>
               {/* review - end */}
               {/* review - start */}
-              <div className="flex flex-col gap-3 rounded-lg border p-4 md:p-6">
+              <div className="animated-card flex flex-col gap-3 rounded-lg border p-4 md:p-6">
                 <div>
                   <span className="block text-sm font-bold md:text-base">
                     Kate Berg
@@ -436,9 +439,9 @@ const Home = () => {
                 </div>
                 {/* stars - end */}
                 <p className="text-gray-600">
-                  "It is definitely a great app with correct and true information
+                  &quot;It is definitely a great app with correct and true information
                   on the job details. I am happy to use it and I would also
-                  recommend my friends to use it for their career development."
+                  recommend my friends to use it for their career development.&quot;
                 </p>
               </div>
               {/* review - end */}
@@ -511,7 +514,7 @@ const Home = () => {
         {/* newsletter - start */}
         <div className="bg-white py-6 sm:py-8 lg:py-12">
           <div className="mx-auto max-w-screen-2xl px-4 md:px-8">
-            <div className="flex flex-col items-center rounded-lg bg-gray-100 p-4 sm:p-8 lg:flex-row lg:justify-between">
+            <div className="animated-card flex flex-col items-center rounded-lg bg-gray-100 p-4 sm:p-8 lg:flex-row lg:justify-between">
               <div className="mb-4 sm:mb-8 lg:mb-0">
                 <h2 className="text-center text-xl font-bold text-indigo-500 sm:text-2xl lg:text-left lg:text-3xl">
                   Get the latest updates
@@ -740,7 +743,7 @@ const Home = () => {
               {/* nav - end */}
             </div>
             <div className="border-t py-8 text-center text-sm text-gray-400">
-              © 2024
+              © 2026
               - Present Talento. All rights reserved.
             </div>
           </footer>
